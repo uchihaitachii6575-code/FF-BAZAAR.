@@ -172,3 +172,10 @@ $('#q').oninput=$('#s').onchange=grid;
 addEventListener('hashchange',()=>location.hash=='#admin'&&adm());
 sb.auth.getSession().then(({data})=>{user=data.session?data.session.user:null;track();return load()}).then(()=>{if(location.hash=='#admin')adm()});
 </script></body></html>
+<style>.sb button[onclick^="igd"]{display:none}</style>
+<script>
+buy=function(id){
+const x=L.find(i=>i.id==id);if(!x)return;
+show(`<h2 style="margin-top:30px">DM NOW</h2><p>${esc(x.title)} • ₹${x.price}</p><div class="fm"><label>Aapka WhatsApp Number</label><input id="a2" type="tel" inputmode="numeric" placeholder="10 digit number"><button class="btn" id="sbm" style="width:100%;margin-top:14px" onclick="sendBuy('${id}','')">DM on WhatsApp</button><button class="btn s" style="width:100%;margin-top:10px" onclick="sendBuy('${id}','ig')">DM on Instagram</button></div>`)
+};
+</script>
